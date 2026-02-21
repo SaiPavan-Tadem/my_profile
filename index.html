@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tadem Sai Pavan — Data Scientist (M3)</title>
+  <meta name="description" content="Tadem Sai Pavan — Data Scientist (M3). Credit risk modeling, Generative AI, Computer Vision, NLP." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a2e;
+      --text:#e8eefc;
+      --muted:#aeb9d6;
+      --line:rgba(255,255,255,.08);
+      --accent:#7aa2ff;
+      --accent2:#76e4c7;
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1040px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background: radial-gradient(1000px 600px at 15% 10%, rgba(122,162,255,.18), transparent 60%),
+                  radial-gradient(900px 700px at 85% 15%, rgba(118,228,199,.12), transparent 55%),
+                  var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    a:hover{color:var(--accent)}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 64px;}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 16px; border:1px solid var(--line); border-radius:999px;
+      background: rgba(15,26,46,.55); backdrop-filter: blur(10px);
+      position:sticky; top:14px; z-index:10;
+    }
+    .brand{display:flex; gap:10px; align-items:center}
+    .dot{width:10px; height:10px; background:linear-gradient(135deg,var(--accent),var(--accent2));
+      border-radius:999px; box-shadow:0 0 0 4px rgba(122,162,255,.12)}
+    .brand b{letter-spacing:.2px}
+    .nav .links{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    .nav .links a{color:var(--muted); font-size:.95rem}
+    .nav .links a:hover{color:var(--text)}
+    .hero{
+      margin-top:20px;
+      display:grid; grid-template-columns: 1.3fr .7fr; gap:18px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background: rgba(15,26,46,.62);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-main{padding:26px}
+    .kicker{
+      font-family:var(--mono);
+      color:var(--muted);
+      font-size:.92rem;
+      letter-spacing:.2px;
+    }
+    h1{margin:10px 0 6px; font-size:2.15rem; line-height:1.15}
+    .role{color:var(--muted); margin:0 0 14px; font-size:1.05rem}
+    .summary{margin:0; color:var(--text); max-width:62ch}
+    .cta{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:18px
+    }
+    .btn{
+      padding:10px 12px; border-radius:999px; border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text); font-size:.95rem;
+    }
+    .btn.primary{
+      border-color: rgba(122,162,255,.45);
+      background: linear-gradient(135deg, rgba(122,162,255,.22), rgba(118,228,199,.12));
+    }
+    .hero-side{padding:18px}
+    .meta{
+      display:grid; gap:10px;
+      padding:8px;
+    }
+    .meta-item{
+      padding:12px 12px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background: rgba(255,255,255,.02);
+    }
+    .meta-item .label{color:var(--muted); font-size:.88rem}
+    .meta-item .value{margin-top:2px; font-size:1rem}
+    section{margin-top:18px}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+    }
+    .section-card{padding:22px}
+    h2{margin:0 0 10px; font-size:1.25rem}
+    .sub{color:var(--muted); margin:0 0 12px}
+    .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .tag{
+      font-family:var(--mono);
+      font-size:.85rem;
+      color:rgba(232,238,252,.92);
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .list{margin:10px 0 0; padding-left:18px; color:rgba(232,238,252,.92)}
+    .list li{margin:8px 0}
+    .item{
+      padding:14px 14px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background: rgba(255,255,255,.02);
+      margin-top:10px;
+    }
+    .item .top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+    .item b{font-size:1rem}
+    .item .when{color:var(--muted); font-family:var(--mono); font-size:.85rem; white-space:nowrap}
+    .item .where{color:var(--muted); margin-top:2px}
+    .footer{
+      margin-top:26px;
+      padding:18px 0 0;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      font-size:.95rem;
+    }
+    @media (max-width: 860px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .nav{gap:10px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="nav card">
+      <div class="brand">
+        <span class="dot"></span>
+        <b>Tadem Sai Pavan</b>
+      </div>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-main card">
+        <div class="kicker">Data Scientist (M3) • Mumbai, India</div>
+        <h1>Tadem Sai Pavan</h1>
+        <p class="role">Credit Risk Modeling • Generative AI • Computer Vision • NLP</p>
+        <p class="summary">
+          I’m a Data Scientist in Risk Analytics with hands-on experience building machine learning solutions for
+          customer segmentation, credit risk assessment, and transaction intelligence. I also work on research-driven
+          deep learning in medical imaging (MRI reconstruction) and modern GenAI workflows (LLMs, RAG, and fine-tuning).
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="#" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn" href="#" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn" href="#" target="_blank" rel="noreferrer">Google Scholar</a>
+          <a class="btn" href="#" target="_blank" rel="noreferrer">Portfolio</a>
+        </div>
+      </div>
+
+      <div class="hero-side card">
+        <div class="meta">
+          <div class="meta-item">
+            <div class="label">Current</div>
+            <div class="value">Kotak Mahindra Bank — Risk Analytics</div>
+          </div>
+          <div class="meta-item">
+            <div class="label">Location</div>
+            <div class="value">Malad East, Mumbai (400097)</div>
+          </div>
+          <div class="meta-item">
+            <div class="label">Email</div>
+            <div class="value"><a href="mailto:saipavanthadem@gmail.com">saipavanthadem@gmail.com</a></div>
+          </div>
+          <div class="meta-item">
+            <div class="label">Phone</div>
+            <div class="value"><a href="tel:+919963134580">+91 9963134580</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about" class="grid">
+      <div class="section-card card">
+        <h2>About</h2>
+        <p class="sub">
+          I build practical ML systems and research prototypes—from robust tabular modeling in risk to deep learning for images and text.
+          My work emphasizes measurable business impact, clean experimentation, and scalable data pipelines.
+        </p>
+        <div class="tags">
+          <span class="tag">Credit Risk</span>
+          <span class="tag">Unsupervised Segmentation</span>
+          <span class="tag">XGBoost</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">LLMs & RAG</span>
+        </div>
+      </div>
+
+      <div class="section-card card">
+        <h2>Highlights</h2>
+        <ul class="list">
+          <li>Built customer segmentation solutions based on spending behavior to support credit card policy decisions.</li>
+          <li>Optimized unstructured Excel parsing into a 400+ variable table with ~5× faster runtime.</li>
+          <li>Developed HyCoSwin for accelerated MRI reconstruction using Swin Transformer + efficient convolutions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills" class="grid">
+      <div class="section-card card">
+        <h2>Technical Skills</h2>
+
+        <div class="item">
+          <b>Applied Domains</b>
+          <div class="where">Credit Risk Modeling, Generative AI, Image Reconstruction, Object Detection</div>
+        </div>
+
+        <div class="item">
+          <b>Core Competencies</b>
+          <div class="where">Deep Learning, Computer Vision, Natural Language Processing (NLP)</div>
+        </div>
+
+        <div class="item">
+          <b>Programming & Libraries</b>
+          <div class="where">Python, MATLAB, Pandas, PyTorch, OpenCV, Ultralytics</div>
+        </div>
+
+        <div class="item">
+          <b>Tools & Platforms</b>
+          <div class="where">AWS S3/EMR, Paperspace GPU Cloud, Hugging Face, LaTeX, IBM SPSS, Linux, Git</div>
+        </div>
+      </div>
+
+      <div class="section-card card">
+        <h2>Modeling & Methods</h2>
+
+        <div class="item">
+          <b>Computer Vision (hands-on)</b>
+          <div class="where">UNet, Swin Transformer, ViT, CycleGAN, YOLO, R-CNN family</div>
+        </div>
+
+        <div class="item">
+          <b>LLMs & GenAI</b>
+          <div class="where">LLaMA, GPT, Chat Models, BERT, RAG, LangChain, LoRA fine-tuning</div>
+        </div>
+
+        <div class="item">
+          <b>Machine Learning</b>
+          <div class="where">XGBoost, Logistic Regression, K-Means, K-Prototypes, PCA, Isolation Forest</div>
+        </div>
+
+        <div class="item">
+          <b>Data Handling</b>
+          <div class="where">Managed 110GB MRI datasets (NYU & Meta AI fastMRI) using Linux/Kaggle pipelines and GPU training</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="grid">
+      <div class="section-card card">
+        <h2>Work Experience</h2>
+
+        <div class="item">
+          <div class="top">
+            <div>
+              <b>Data Scientist — Risk Analytics</b>
+              <div class="where">Kotak Mahindra Bank Limited (KMBL), Mumbai</div>
+            </div>
+            <div class="when">Jul 2023 – Present</div>
+          </div>
+          <ul class="list">
+            <li>Implemented unsupervised segmentation to cluster customers by spending patterns, supporting credit card policy development.</li>
+            <li>Designed a structured extraction pipeline for multi-sheet Excel inputs (400+ variables), improving processing speed ~5× (5 min → 1 min per 3 files).</li>
+            <li>Implemented rule-based and unsupervised methods to detect suspicious merchants/customers from transaction signals.</li>
+            <li>Developed supervised risk models (XGBoost, Logistic Regression, Decision Trees) for credit risk assessment.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-card card">
+        <h2>Education</h2>
+
+        <div class="item">
+          <div class="top">
+            <div>
+              <b>M.Tech. — Medical Imaging & Informatics</b>
+              <div class="where">Indian Institute of Technology Kharagpur</div>
+            </div>
+            <div class="when">2021 – 2023</div>
+          </div>
+          <div class="where">CGPA: 8.43/10</div>
+        </div>
+
+        <div class="item">
+          <div class="top">
+            <div>
+              <b>B.Tech. — Electronics & Communications Engineering</b>
+              <div class="where">Malla Reddy Engineering College</div>
+            </div>
+            <div class="when">2015 – 2019</div>
+          </div>
+          <div class="where">CGPA: 8.23/10</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="grid">
+      <div class="section-card card">
+        <h2>Publications & Projects</h2>
+
+        <div class="item">
+          <b>HyCoSwin — Accelerated MRI Reconstruction</b>
+          <div class="where">
+            Swin Transformer + depthwise separable convolutions for high-quality reconstruction from undersampled MRI.
+            Evaluated on MetaAI fastMRI (110GB) across 25%, 50% and 100% sampling rates.
+          </div>
+          <div class="tags">
+            <span class="tag">Swin</span><span class="tag">fastMRI</span><span class="tag">PyTorch</span>
+            <span class="tag">Medical Imaging</span>
+          </div>
+          <div class="where" style="margin-top:8px; color:var(--muted)">
+            Presented at IndoML; submitted to ICASSP 2025 (Work in Progress).
+          </div>
+        </div>
+
+        <div class="item">
+          <b>CycleGAN for Style Transfer & Photo Enhancement</b>
+          <div class="where">
+            Evaluated CycleGAN on satellite-to-maps and seasonal transfer datasets; documented limitations and practical constraints in GenAI workflows.
+          </div>
+          <div class="where" style="margin-top:8px;">
+            Links: <a href="#" target="_blank" rel="noreferrer">GitHub</a> • <a href="#" target="_blank" rel="noreferrer">Paper</a>
+          </div>
+        </div>
+
+        <div class="item">
+          <b>LLM Apps — Web Summarization & Transaction Categorization</b>
+          <div class="where">
+            Built LLaMA (via Ollama) summarization pipelines and GPT-based classification for credit card transaction category labeling.
+          </div>
+          <div class="where" style="margin-top:8px;">
+            Link: <a href="#" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card card">
+        <h2>More Work</h2>
+
+        <div class="item">
+          <b>Edge/Corner/Boundary Detection — Review</b>
+          <div class="where">Authored a review focusing on traditional (non-AI) approaches for feature detection.</div>
+          <div class="where" style="margin-top:8px;">
+            Link: <a href="#" target="_blank" rel="noreferrer">Paper</a>
+          </div>
+        </div>
+
+        <div class="item">
+          <b>White Blood Cell Classification (Image Processing)</b>
+          <div class="where">
+            Designed an algorithm using LBP + cosine similarity; achieved 88.5% accuracy for lymphocytes.
+          </div>
+          <div class="where" style="margin-top:8px;">
+            Link: <a href="#" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </div>
+
+        <div class="item">
+          <b>Pneumonia Detection — Preprocessing Study (VGG16)</b>
+          <div class="where">Analyzed the effect of preprocessing choices on classification performance.</div>
+          <div class="where" style="margin-top:8px;">
+            Link: <a href="#" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </div>
+
+        <div class="item">
+          <b>Web Application — Deployment</b>
+          <div class="where">Developed and deployed a web application (add description + link when ready).</div>
+          <div class="where" style="margin-top:8px;">
+            Link: <a href="#" target="_blank" rel="noreferrer">Live</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="card section-card">
+      <h2>Contact</h2>
+      <p class="sub">Best way to reach me is email. I’m open to roles and collaborations in Risk Analytics, CV/GenAI, and applied ML.</p>
+      <div class="tags">
+        <span class="tag">Email: saipavanthadem@gmail.com</span>
+        <span class="tag">Mumbai, India</span>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>© <span id="y"></span> Tadem Sai Pavan</div>
+      <div style="font-family:var(--mono)">Built with HTML/CSS • Fast • Minimal</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
